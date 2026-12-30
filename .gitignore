@@ -1,0 +1,52 @@
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== IDE =====
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.vscode/
+*.swp
+
+# ===== 환경변수 / 인증정보 (절대 커밋 금지) =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# ===== Backend (Gradle) =====
+.gradle/
+.kotlin/
+backend/build/
+!gradle/wrapper/gradle-wrapper.jar
+bin/
+
+# ===== Frontend (Node / Vite) =====
+node_modules/
+frontend/dist/
+*.local
+*.tsbuildinfo
+.eslintcache
+npm-debug.log*
+
+# ===== 로그 =====
+logs/
+*.log
+
+# ===== 데이터 / 개인정보 =====
+# 실제 회원 명단, DB 덤프 등은 저장소에 두지 않는다.
+# (Flyway 마이그레이션 *.sql 은 커밋 대상이므로 *.sql 전체를 제외하지 않는다)
+*.dump
+*.backup
+dumps/
+data/
+*.csv
+*.xlsx
+*.xls

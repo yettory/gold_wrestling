@@ -1,0 +1,30 @@
+# 로컬 개발용 PostgreSQL
+# 사용법: 저장소 루트에서 `docker compose up -d`
+# 인증정보는 루트 .env 파일에서 읽는다. (.env.example 참고)
+name: gold-wrestling
+
+services:
+  postgres:
+    image: postgres:18.7
+    container_name: gold-wrestling-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-gold_wrestling}
+      POSTGRES_USER: ${DB_USERNAME:?DB_USERNAME must be set in .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env}
+      TZ: Asia/Seoul
+      PGTZ: Asia/Seoul
+    command: ["postgres", "-c", "timezone=Asia/Seoul", "-c", "log_timezone=Asia/Seoul"]
+    ports:
+      - "127.0.0.1:${DB_PORT:-15433}:5432"
+    volumes:
+      # PostgreSQL 18 이미지부터 데이터 마운트 경로는 /var/lib/postgresql 이다.
+      - gold-wrestling-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  gold-wrestling-postgres-data:
+    name: gold-wrestling-postgres-data

@@ -1,0 +1,22 @@
+# 로컬 개발 환경 설정 (spring.profiles.active=local)
+#
+# 접속 정보는 저장소 루트의 .env 파일에서 읽는다. (.env는 Git에 포함하지 않는다)
+# 실행 위치(작업 디렉터리)에 따라 .env의 상대 경로가 달라지므로 두 위치를 모두 확인한다.
+#   - backend/ 에서 실행 (터미널 ./gradlew bootRun, IntelliJ Gradle 모듈 기본값) → ../.env
+#   - 저장소 루트에서 실행 (IntelliJ에서 루트를 작업 디렉터리로 지정한 경우)   → ./.env
+# 나중에 선언된 import가 우선한다. 운영체제 환경변수로 지정한 값은 .env보다 우선한다.
+spring:
+  config:
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:./.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:15433}/${DB_NAME:gold_wrestling}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
